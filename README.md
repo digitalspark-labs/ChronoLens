@@ -1,33 +1,91 @@
-# ChronoLens ⏳📷
+# ChronoLens
 
-**The World's First Blockchain-Based Photographic Provenance & Archival Service**
+ChronoLens is a working MVP for photographic provenance. It accepts an image upload, generates a SHA-256 fingerprint, stores a signed proof record locally, and lets later copies be verified against the original proof.
 
-ChronoLens is a decentralized platform designed to provide cryptographic proof of a photo's origin, timestamp, and untampered state. In an era of AI-generated imagery and digital manipulation, ChronoLens ensures that seeing is, once again, believing.
+This repository currently ships a local-first implementation:
 
-## 🌟 Core Features
+- Rust backend with `axum`
+- Vanilla JavaScript frontend
+- Persistent proof records stored under `data/proofs`
+- Uploaded originals stored under `data/uploads`
+- Verification by proof ID and file re-upload
 
-* **Cryptographic Provenance:** Generates an immutable hash of the image at the exact moment of capture, storing metadata (GPS, timestamp, device specs) on-chain.
-* **Deepfake Resistance:** Provides mathematical proof that a photograph has not been altered since the shutter clicked.
-* **Decentralized Permanence:** Utilizes Arweave/IPFS to ensure photos are archived forever, immune to server outages or corporate deletion.
-* **Universal Verification:** A public ledger explorer allows anyone, anywhere to verify the authenticity of a certified image.
+## What It Does
 
-## 🏗️ Technical Stack
+When you upload an image, ChronoLens:
 
-* **Backend:** Rust (Actix-web/Axum) for high-concurrency and memory safety.
-* **Smart Contracts:** Rust-based contracts for high-performance metadata anchoring.
-* **Storage:** Arweave (Permanent storage) and IPFS (Content Addressing).
-* **Frontend:** Pure, Vanilla JavaScript & Modular CSS (No heavy frameworks, No Tailwind).
+1. Calculates the file's SHA-256 hash.
+2. Creates a proof record with a unique ID, capture timestamp, metadata, and an anchor hash.
+3. Saves the proof as JSON on disk.
+4. Saves the original uploaded file for archive/reference.
 
-## 🚀 Use Cases
+This is intentionally structured so Arweave, IPFS, or on-chain anchoring can be added later without rewriting the core flow.
 
-* **B2B:** Unbreakable chain of custody for insurance adjusters and journalists.
-* **B2G:** Cryptographically verifiable digital evidence for law enforcement.
-* **B2C:** "Permanent Memories" for weddings and family milestones.
+## Run Locally
 
-## 👨‍💻 Maintainer
+Requirements:
 
-**Mehmet T. AKALIN** **Digital Vision** | [dv.com.tr](https://dv.com.tr)  
-**GitHub:** [makalin](https://github.com/makalin)
+- Rust 1.94+ with Cargo
 
-## 📄 License
-MIT License.
+Start the app:
+
+```bash
+cargo run
+```
+
+Then open:
+
+```text
+http://127.0.0.1:3000
+```
+
+## API
+
+`GET /api/health`
+Returns service health and stored proof count.
+
+`POST /api/proofs`
+Accepts multipart form data with a `file` field and returns a proof record.
+
+`GET /api/proofs/{id}`
+Returns a previously stored proof record.
+
+`POST /api/verify`
+Accepts JSON:
+
+```json
+{
+  "proof_id": "uuid",
+  "sha256": "hex hash"
+}
+```
+
+`POST /api/verify-upload`
+Accepts multipart form data with:
+
+- `proof_id`
+- `file`
+
+Returns whether the uploaded file matches the stored proof.
+
+## Project Structure
+
+```text
+.
+├── Cargo.toml
+├── data
+│   ├── proofs
+│   └── uploads
+├── src
+│   ├── main.rs
+│   └── proof.rs
+└── static
+    ├── app.js
+    ├── index.html
+    └── styles.css
+```
+
+## Notes
+
+- `Cargo.lock` is ignored to keep the repository template-oriented. If you want deterministic application builds, commit it.
+- Proof storage is local in this version. It is not yet anchoring to a public blockchain or decentralized storage network.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChronoLens</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Photographic Provenance</p>
+        <h1>Trust the moment, not the edit.</h1>
+        <p class="lede">
+          ChronoLens creates a cryptographic proof for every uploaded image,
+          preserves its fingerprint, and lets anyone verify whether a later
+          copy still matches the original capture.
+        </p>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Service</span>
+            <strong id="status-service">Loading</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Proofs Stored</span>
+            <strong id="status-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Timestamp</span>
+            <strong id="status-time">-</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <p class="panel-kicker">Create Proof</p>
+            <h2>Anchor a source image</h2>
+          </div>
+          <form id="proof-form" class="stack">
+            <label class="file-picker">
+              <span>Select image</span>
+              <input id="proof-file" type="file" name="file" accept="image/*" required />
+            </label>
+            <button class="action" type="submit">Generate Proof</button>
+          </form>
+          <pre id="proof-result" class="result empty">No proof generated yet.</pre>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <p class="panel-kicker">Verify Copy</p>
+            <h2>Check a file against a proof ID</h2>
+          </div>
+          <form id="verify-form" class="stack">
+            <label>
+              <span>Proof ID</span>
+              <input id="verify-proof-id" name="proof_id" type="text" placeholder="UUID from a prior proof" required />
+            </label>
+            <label class="file-picker">
+              <span>Select file to verify</span>
+              <input id="verify-file" type="file" name="file" accept="image/*" required />
+            </label>
+            <button class="action alt" type="submit">Verify Integrity</button>
+          </form>
+          <pre id="verify-result" class="result empty">No verification run yet.</pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+  </html>

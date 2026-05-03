@@ -1,0 +1,14 @@
+/target/
+/.idea/
+/.vscode/
+Cargo.lock
+
+/data/uploads/*
+/data/proofs/*
+!/data/uploads/.gitkeep
+!/data/proofs/.gitkeep
+
+/logs/
+*.log
+Thumbs.db
+Desktop.ini
